@@ -6,7 +6,7 @@ It’s a front-end site built with **HTML**, **CSS**, and **JavaScript** — no 
 ---
 
 ## 📸 Live Preview
-**Netlify Link:** _[Coming Soon]_  
+**Netlify Link:** (https://689f508447539de9f21a59e1--anshuproject.netlify.app/)
 **YouTube Link:** [Watch IndieXLive Sessions](https://www.youtube.com/results?search_query=indiexlive)
 
 ---
