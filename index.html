@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IndieXLive — Alive Sessions</title>
+  <meta name="description" content="Raw, intimate indie music sessions. Discover emerging artists, watch live cuts, and join the community." />
+  <meta property="og:title" content="IndieXLive — Alive Sessions" />
+  <meta property="og:description" content="Raw, intimate indie music sessions. Discover emerging artists, watch live cuts, and join the community." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=2000&auto=format&fit=crop" />
+  <meta name="theme-color" content="#1c120e" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0f0b0a; /* deep coffee */
+      --text: #f7efe6; /* warm parchment */
+      --muted: #c7b7a3;
+      --accent: #ffb300; /* amber */
+      --card: #1c120e; /* darker panel */
+      --line: #3b2a22;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+   
+    .container { width: min(1100px, 92%); margin-inline: auto; }
+    .grid { display: grid; gap: 1.25rem; }
+
+   
+    header.nav {
+      position: fixed; inset-inline: 0; top: 0; z-index: 50;
+      background: linear-gradient(to bottom, rgba(15,11,10,.9), rgba(15,11,10,.5), transparent);
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .25s ease, background .25s ease;
+    }
+    header.nav.scrolled { background: rgba(15,11,10,.85); border-color: var(--line); }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; padding: .9rem 0; }
+    .brand { display:flex; align-items:center; gap:.6rem; font-weight:600; letter-spacing:.6px; }
+    .brand .dot { width:.6rem; height:.6rem; border-radius:50%; background:var(--accent); box-shadow:0 0 12px rgba(255,179,0,.9); }
+    .nav-links { display:flex; align-items:center; gap:1rem; }
+    .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.7rem 1rem; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--text); font-weight:600; transition: transform .15s ease, background .2s ease, border-color .2s ease; }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #1a120d; border-color: transparent; }
+    .btn.primary:hover { filter: brightness(1.05); }
+
+    
+    .hero {
+      position: relative; min-height: 100vh; display: grid; place-items: center; overflow: clip;
+    }
+    .hero-media {
+      position: absolute; inset: 0; z-index: -2; overflow: hidden;
+    }
+    .hero-media video, .hero-media img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05) saturate(0.9) brightness(0.8); transform: scale(1.02); }
+    .grain { position:absolute; inset:0; background-image:url('https://upload.wikimedia.org/wikipedia/commons/5/5f/Film_grain_effect.png'); opacity:.06; mix-blend-mode: overlay; pointer-events:none; z-index:-1; }
+
+    .hero-inner { text-align: center; padding: 9rem 0 6rem; }
+    .eyebrow { color: var(--muted); text-transform: uppercase; font-size: .8rem; letter-spacing: .25rem; display:inline-block; }
+    h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.1; margin: .5rem auto 1rem; max-width: 20ch;
+    }
+    .lead { color: #e8dccf; max-width: 55ch; margin: 0 auto 1.8rem; font-size: clamp(1rem, 2vw, 1.15rem); }
+
+    .scroll-indicator { position:absolute; bottom:1.25rem; left:50%; transform:translateX(-50%); font-size:.8rem; color:var(--muted); opacity:.9; }
+    .mouse { width: 26px; height: 42px; border: 2px solid var(--muted); border-radius: 16px; margin: .4rem auto 0; position:relative; }
+    .wheel { width:4px; height:8px; background:var(--muted); border-radius:4px; position:absolute; left:50%; transform:translateX(-50%); animation: wheel 1.6s infinite; }
+    @keyframes wheel { 0%{ top:8px; opacity:1 } 100%{ top:22px; opacity:0 } }
+
+ 
+    section { padding: 4.5rem 0; border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(28,18,14,0) 0%, rgba(28,18,14,.25) 100%); }
+    section.alt { background: radial-gradient(1200px 600px at 50% -20%, rgba(255,179,0,.08), transparent 60%), linear-gradient(180deg, rgba(28,18,14,.25) 0%, rgba(28,18,14,0) 100%); }
+
+    .section-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin-bottom:2rem; }
+    .section-head h2 { font-family:'Playfair Display',serif; font-size: clamp(1.6rem, 3vw, 2.2rem); margin:0; }
+    .section-head p { color: var(--muted); margin:0; }
+
+    
+    .about { grid-template-columns: 1.1fr .9fr; align-items: center; }
+    .about p { color:#eadecf; }
+    .about-photos { display:grid; grid-template-columns: 1fr 1fr; gap:.75rem; }
+    .about-photos img { border-radius: 16px; aspect-ratio: 4/5; object-fit: cover; filter: sepia(.08) contrast(1.05) saturate(.9); }
+
+   
+    .artists { grid-template-columns: repeat(4, 1fr); }
+    .card { background: var(--card); border:1px solid var(--line); padding:.6rem; border-radius: 16px; overflow:hidden; position:relative; }
+    .card figure { border-radius: 12px; overflow: hidden; }
+    .card img { aspect-ratio: 4/5; object-fit: cover; transition: transform .4s ease; }
+    .card:hover img { transform: scale(1.06); }
+    .chip { position:absolute; top:.9rem; left:.9rem; background: rgba(0,0,0,.4); border:1px solid var(--line); padding:.25rem .5rem; border-radius:999px; font-size:.75rem; color: var(--muted); backdrop-filter: blur(6px); }
+    .card h3 { font-size: 1rem; margin:.75rem .5rem 0; }
+    .card p { margin: .25rem .5rem .8rem; font-size:.9rem; color: var(--muted); }
+
+   
+    .video-wrap { position:relative; border-radius: 16px; overflow: hidden; border:1px solid var(--line); background: #0b0908; }
+    .video-wrap iframe { width:100%; aspect-ratio: 16/9; display:block; }
+
+      .quotes { grid-template-columns: repeat(3, 1fr); }
+    blockquote { background: var(--card); border:1px solid var(--line); padding: 1.1rem 1.25rem; border-radius: 16px; position:relative; }
+    blockquote p { margin:0; font-style: italic; }
+    blockquote footer { margin-top:.8rem; font-size:.9rem; color: var(--muted); }
+
+ 
+    .cta { text-align:center; }
+    .form { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; }
+    .input { background:#100c0a; border:1px solid var(--line); color:var(--text); padding:.85rem 1rem; border-radius:999px; min-width: 260px; outline: none; }
+    .input::placeholder { color:#8c7c6b; }
+
+    footer { padding:2.2rem 0; border-top:1px solid var(--line); color:var(--muted); font-size:.95rem; }
+    .socials { display:flex; gap:.8rem; }
+    .icon { width:24px; height:24px; opacity:.9; transition: transform .15s ease, opacity .2s ease; }
+    .icon:hover { transform: translateY(-2px); opacity:1; }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+  
+    @media (max-width: 960px) {
+      .about { grid-template-columns: 1fr; }
+      .artists { grid-template-columns: repeat(2, 1fr); }
+      .quotes { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .artists { grid-template-columns: 1fr; }
+      .quotes { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+ 
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="IndieXLive home">
+        <span class="dot" aria-hidden="true"></span>
+        <span>IndieXLive</span>
+      </a>
+      <nav class="nav-links" aria-label="primary">
+        <a href="#about" class="btn" aria-label="About">About</a>
+        <a href="#artists" class="btn" aria-label="Artists">Artists</a>
+        <a href="#watch" class="btn" aria-label="Watch">Watch</a>
+        <a href="#join" class="btn primary" aria-label="Join the vibe">Join the Vibe</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <section class="hero" id="top" aria-label="Hero">
+    <!-- <div class="hero-media" aria-hidden="true">
+      <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=2000&auto=format&fit=crop">
+        <source src="https://cdn.coverr.co/videos/coverr-the-backstage-4845/1080p.mp4" type="video/mp4" />
+      </video>
+      <div class="grain"></div>
+    </div> -->
+    <div class="hero-media" aria-hidden="true">
+  <video id="heroVideo" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=2000&auto=format&fit=crop">
+    <source src="https://videos.pexels.com/video-files/854405/854405-hd_1920_1080_25fps.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+  <div class="grain"></div>
+</div>
+
+
+    <div class="container hero-inner">
+      <span class="eyebrow reveal">Alive Sessions</span>
+      <h1 class="reveal" style="transition-delay:.06s">Experience Indie Music Like Never Before</h1>
+      <p class="lead reveal" style="transition-delay:.12s">Raw, intimate performances filmed with love. We spotlight emerging voices, honest stories, and the electricity of live sound.</p>
+      <div class="reveal" style="transition-delay:.18s">
+        <a href="#join" class="btn primary">Join the Vibe</a>
+        <a href="#watch" class="btn" style="margin-left:.5rem">Watch a Session</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      scroll
+      <div class="mouse"><div class="wheel"></div></div>
+    </div>
+  </section>
+
+ 
+  <section id="about" class="alt" aria-labelledby="about-title">
+    <div class="container grid about">
+      <div>
+        <div class="section-head">
+          <h2 id="about-title">Made with heart for the indie community</h2>
+        </div>
+        <p class="reveal">IndieXLive captures artists in their truest form — one take, one room, one unforgettable moment. No overproduction. Just the sound, the story, and the people.</p>
+        <p class="reveal" style="transition-delay:.06s">We host intimate sessions, highlight underground talent, and keep the experience cinematic. If you love discovering music before it breaks, you’re in the right place.</p>
+        <div class="reveal" style="transition-delay:.12s">
+          <a class="btn" href="https://www.instagram.com/alive.sessions/" target="_blank" rel="noopener">Follow @alive.sessions</a>
+        </div>
+      </div>
+      <div class="about-photos">
+        <img class="reveal" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1400&auto=format&fit=crop" alt="Guitarist performing live" />
+        <img class="reveal" style="transition-delay:.06s" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=1400&auto=format&fit=crop" alt="Singer in a warm-lit studio" />
+        <img class="reveal" style="transition-delay:.12s" src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1400&auto=format&fit=crop" alt="Close-up of recording mic" />
+        <img class="reveal" style="transition-delay:.18s" src="https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?q=80&w=1400&auto=format&fit=crop" alt="Audience enjoying an intimate gig" />
+      </div>
+    </div>
+  </section>
+
+  <section id="artists" aria-labelledby="artists-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="artists-title">Featured Artists</h2>
+        <p>Fresh voices you’ll want on repeat.</p>
+      </div>
+      <div class="grid artists">
+        <!-- Card 1 -->
+        <article class="card reveal">
+          <span class="chip">Indie Folk</span>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1513829596324-4bb2800c5efb?q=80&w=1400&auto=format&fit=crop" alt="Artist portrait" />
+          </figure>
+          <h3>Aria Verma</h3>
+          <p>Story-first songwriting with crisp acoustic textures.</p>
+        </article>
+        <!-- Card 2 -->
+        <article class="card reveal">
+          <span class="chip">Dream Pop</span>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1483412033650-1015ddeb83d1?q=80&w=1400&auto=format&fit=crop" alt="Artist portrait" />
+          </figure>
+          <h3>Neon Valley</h3>
+          <p>Hazy synth layers that shimmer like city nights.</p>
+        </article>
+        <!-- Card 3 -->
+        <article class="card reveal">
+          <span class="chip">Alt Rock</span>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1400&auto=format&fit=crop" alt="Artist portrait" />
+          </figure>
+          <h3>Kite & Crows</h3>
+          <p>Raw, riff-forward energy with cinematic hooks.</p>
+        </article>
+        <!-- Card 4 -->
+        <article class="card reveal">
+          <span class="chip">Singer-Songwriter</span>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1400&auto=format&fit=crop" alt="Artist portrait" />
+          </figure>
+          <h3>Meera S</h3>
+          <p>Velvet vocals and journal-entry honesty.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- <section id="watch" class="alt" aria-labelledby="watch-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="watch-title">Watch a Live Cut</h2>
+        <p>30 seconds of goosebumps.</p>
+      </div>
+      <div class="video-wrap reveal">
+        
+        <iframe src="https://www.youtube.com/embed/Uj1ykZWtPYI" title="Indie session" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section> -->
+  <section id="watch" class="alt" aria-labelledby="watch-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="watch-title">Watch a Live Cut</h2>
+      <p>30 seconds of goosebumps.</p>
+    </div>
+    <div class="video-wrap reveal">
+      <iframe src="https://www.youtube.com/embed/gpHB2JK5klU"
+              title="Sam Plecker – Alternative Indie Rock Live Set"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+
+
+  <section aria-labelledby="quotes-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="quotes-title">What People Say</h2>
+        <p>Real reactions from sessions.</p>
+      </div>
+      <div class="grid quotes">
+        <blockquote class="reveal">
+          <p>“Looks and sounds like cinema. I felt like I was in the room.”</p>
+          <footer>— Aisha, attendee</footer>
+        </blockquote>
+        <blockquote class="reveal">
+          <p>“The best platform for indie artists who want authenticity over polish.”</p>
+          <footer>— Raj, guitarist</footer>
+        </blockquote>
+        <blockquote class="reveal">
+          <p>“No fluff. Just music and the moment. Subscribed immediately.”</p>
+          <footer>— Lina, music blogger</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="join" class="alt cta" aria-labelledby="join-title">
+    <div class="container">
+      <h2 id="join-title" class="reveal">Be first in line for the next session</h2>
+      <p class="reveal" style="color:var(--muted);max-width:60ch;margin:.25rem auto 1.25rem">Join the list — we’ll send early access, behind‑the‑scenes, and artist drops. No spam.</p>
+      <form class="form reveal" onsubmit="subscribe(event)" aria-label="subscribe form">
+        <label class="sr-only" for="email">Email</label>
+        <input id="email" class="input" type="email" required placeholder="Enter your email" />
+        <button class="btn primary" type="submit">Notify Me</button>
+      </form>
+      <p id="msg" role="status" aria-live="polite" style="margin-top:.8rem;color:var(--muted)"></p>
+
+      <div style="margin-top:1.6rem; display:flex; justify-content:center; gap:.75rem; align-items:center">
+        <a class="btn" href="https://www.instagram.com/alive.sessions/" target="_blank" rel="noopener" aria-label="Instagram">Follow on Instagram</a>
+        <a class="btn" href="#watch" aria-label="YouTube">Watch on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:.6rem;">
+        <span class="dot" aria-hidden="true"></span>
+        <strong>IndieXLive</strong>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/alive.sessions/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm0 2h10c1.654 0 3 1.346 3 3v10c0 1.654-1.346 3-3 3H7c-1.654 0-3-1.346-3-3V7c0-1.654 1.346-3 3-3zm11 1a1 1 0 100 2 1 1 0 000-2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+        </a>
+        <a href="#watch" aria-label="YouTube">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.6 3.5 12 3.5 12 3.5s-7.6 0-9.4.6A3 3 0 00.5 6.2 31.8 31.8 0 000 12a31.8 31.8 0 00.5 5.8 3 3 0 002.1 2.1c1.8.6 9.4.6 9.4.6s7.6 0 9.4-.6a3 3 0 002.1-2.1A31.8 31.8 0 0024 12a31.8 31.8 0 00-.5-5.8zM9.75 8.75l6.5 3.25-6.5 3.25V8.75z"/></svg>
+        </a>
+      </div>
+      <div>© <span id="year"></span> IndieXLive • Alive Sessions</div>
+    </div>
+  </footer>
+
+  <script>
+   
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    
+    function subscribe(ev) {
+      ev.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('msg');
+      if (!email) return;
+      // Simulate success
+      msg.textContent = `Thanks! We'll keep ${email} in the loop.`;
+      ev.target.reset();
+    }
+    // Force video to be muted and try autoplay for all browsers
+const heroVideo = document.getElementById('heroVideo');
+if (heroVideo) {
+  heroVideo.muted = true; // ensure muted at runtime
+  heroVideo.play().catch(err => {
+    console.warn('Autoplay blocked:', err);
+  });
+}
+
+
+    
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
